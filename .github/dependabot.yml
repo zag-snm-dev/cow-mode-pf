@@ -1,6 +1,6 @@
 version: 2
 updates:
-  - package-ecosystem: npm   # pnpmもこの指定
+  - package-ecosystem: npm # pnpmもこの指定
     directory: /
     target-branch: develop
     schedule:
