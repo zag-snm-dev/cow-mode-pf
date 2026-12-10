@@ -1,5 +1,5 @@
 {
-  "name": "rct-ts-tlwnd-vtst-tmplt",
+  "name": "cow-mode",
   "packageManager": "pnpm@12.16.1",
   "private": true,
   "version": "0.0.0",
@@ -11,7 +11,9 @@
     "preview": "vite preview",
     "test": "vitest",
     "typecheck": "tsc -b",
-    "test:run": "vitest run"
+    "test:run": "vitest run --passWithNoTests",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "react": "^19.3.1",
