@@ -48,7 +48,7 @@ describe('CardView', () => {
 
     const text = screen.getByText('うし太郎')
     expect(container.firstElementChild).toHaveClass('@container')
-    expect(text.className).toMatch(/text-\[[\d.]+cqw\]/)
+    expect(text.className).toMatch(/text-\[length:max\(10px,[\d.]+cqw\)\]/)
     expect(text.className).toMatch(/left-\[[\d.]+%\]/)
   })
 })
