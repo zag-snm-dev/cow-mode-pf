@@ -102,7 +102,7 @@ export function Layout() {
           hasCard ? 'pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-6' : ''
         }`}
       >
-        // 本文の内容を表示する Outlet。フォーカスは useFocusMainOnNavigate で制御される
+        {/* 本文の内容を表示する Outlet。フォーカスは useFocusMainOnNavigate で制御される */}
         <Outlet />
       </main>
 
