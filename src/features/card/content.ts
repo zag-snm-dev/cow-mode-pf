@@ -17,5 +17,4 @@ export const NEED_CARD_COPY = {
   heading: 'カードを作成してください',
   body: 'COW MODEを使うには、まずカードが必要です。トップページでカードを作成すると、お買い物を始められます。',
   link: 'トップページへ',
-  cowAlt: '正面を向いた牛のキャラクター',
 } as const
