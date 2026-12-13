@@ -1,4 +1,5 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { onlineManager } from '@tanstack/react-query'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http, HttpResponse } from 'msw'
 import { PRODUCTS } from '@/test/fixtures'
@@ -109,6 +110,45 @@ describe('ProductSection', () => {
       expect(screen.getByRole('status')).toHaveTextContent(PRODUCTS_COPY.loadingMoreStatus)
       expect(screen.getAllByRole('article')).toHaveLength(5)
       expect(secondPageRequests).toBe(1)
+    })
+  })
+
+  describe('オフライン', () => {
+    afterEach(() => {
+      onlineManager.setOnline(true)
+    })
+
+    it('枠もエラーも出さず、オフラインの案内を出す。取得はしない', async () => {
+      onlineManager.setOnline(false)
+      let requestCount = 0
+      server.use(
+        http.get(PRODUCTS_URL, () => {
+          requestCount++
+        }),
+      )
+      const { container } = renderWithProviders(<ProductSection />)
+
+      expect(await screen.findByRole('status')).toHaveTextContent(PRODUCTS_COPY.offline)
+      expect(container.querySelector('ul[aria-hidden="true"]')).not.toBeInTheDocument()
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+      expect(screen.getByRole('region', { name: PRODUCTS_COPY.heading })).toHaveAttribute(
+        'aria-busy',
+        'false',
+      )
+      expect(requestCount).toBe(0)
+    })
+
+    it('つながると、自動で読み込み、案内は消える', async () => {
+      onlineManager.setOnline(false)
+      renderWithProviders(<ProductSection />)
+      await screen.findByText(PRODUCTS_COPY.offline)
+
+      act(() => {
+        onlineManager.setOnline(true)
+      })
+
+      expect(await findCards()).toHaveLength(5)
+      expect(screen.queryByText(PRODUCTS_COPY.offline)).not.toBeInTheDocument()
     })
   })
 

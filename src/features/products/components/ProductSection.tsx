@@ -13,12 +13,16 @@ type ProductSectionProps = {
 
 /**
  * 商品一覧と、その状態の出し分け:
- * 読み込み中(動きのない枠)/ 最初の取得の失敗(エラーと再試行)/
+ * 読み込み中(動きのない枠)/ オフラインで待っている(つながると自動で読み込む)/
+ * 最初の取得の失敗(エラーと再試行)/
  * 一覧 + 「もっと見る」/ 続きの失敗(表示済みの商品は残し、メッセージを足す)
  */
 export function ProductSection({ onAdd }: ProductSectionProps) {
   const query = useProducts()
   const headingId = useId()
+  // オフラインのあいだ、TanStack Query は取得を止めて待つ(失敗にはしない)。つながると自動で再開する
+  const isWaitingOnline = query.isPending && query.fetchStatus === 'paused'
+  const isLoading = query.isPending && !isWaitingOnline
 
   function handleMore() {
     // 読み込み中の押し直しは、無視する(取得が、取り消されて、やり直しになるため)
@@ -27,18 +31,27 @@ export function ProductSection({ onAdd }: ProductSectionProps) {
   }
 
   return (
-    <section aria-labelledby={headingId} aria-busy={query.isPending} className="space-y-6">
+    <section aria-labelledby={headingId} aria-busy={isLoading} className="space-y-6">
       <h2 id={headingId} className="sr-only">
         {PRODUCTS_COPY.heading}
       </h2>
 
-      {query.isPending && (
+      {isLoading && (
         <>
           <p role="status" className="sr-only">
             {PRODUCTS_COPY.loading}
           </p>
           <ProductSkeleton />
         </>
+      )}
+
+      {isWaitingOnline && (
+        <p
+          role="status"
+          className="mx-auto max-w-md rounded-card border border-gold/20 p-4 text-center"
+        >
+          {PRODUCTS_COPY.offline}
+        </p>
       )}
 
       {query.isError && query.data === undefined && (
