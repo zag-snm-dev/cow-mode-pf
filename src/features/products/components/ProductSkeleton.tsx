@@ -1,5 +1,5 @@
 import { PRODUCTS_PAGE_SIZE } from '@/shared/constants'
-import { PRODUCT_GRID_CLASS } from './productGrid'
+import { PRODUCT_GRID_CLASS } from './productGridClass'
 
 type ProductSkeletonProps = {
   count?: number

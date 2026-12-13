@@ -1,6 +1,6 @@
 import type { Product } from '../schema'
 import { ProductCard } from './ProductCard'
-import { PRODUCT_GRID_CLASS } from './productGrid'
+import { PRODUCT_GRID_CLASS } from './productGridClass'
 
 type ProductGridProps = {
   products: readonly Product[]
