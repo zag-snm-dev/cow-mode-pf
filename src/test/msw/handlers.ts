@@ -1,7 +1,9 @@
 import { http, HttpResponse } from 'msw'
+import { PRODUCTS_URL } from '@/features/products/api'
 import { PRODUCTS } from '../fixtures'
 
-export const PRODUCTS_URL = 'https://dummyjson.com/products'
+// URL を、アプリと同じものに一本化
+export { PRODUCTS_URL }
 
 export const handlers = [
   // GET /products?limit=5&skip=0(本物と同じく、limit の初期値は 30)
