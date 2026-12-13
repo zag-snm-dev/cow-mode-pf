@@ -25,8 +25,8 @@ export function ProductSection({ onAdd }: ProductSectionProps) {
   const isLoading = query.isPending && !isWaitingOnline
 
   function handleMore() {
-    // 読み込み中の押し直しは、無視する(取得が、取り消されて、やり直しになるため)
-    if (query.isFetchingNextPage) return
+    // 読み込み中・オフラインで待っている間の押し直しは、無視する(取得が、取り消されて、やり直しになるため)
+    if (query.isFetchingNextPage || query.isPaused) return
     void query.fetchNextPage()
   }
 
@@ -81,6 +81,13 @@ export function ProductSection({ onAdd }: ProductSectionProps) {
             </p>
           )}
 
+          {/* 続きの取得(や裏での取り直し)が、オフラインで止まっている。つながると自動で再開する */}
+          {query.isPaused && (
+            <p role="status" className="text-center">
+              {PRODUCTS_COPY.offline}
+            </p>
+          )}
+
           {query.isFetchingNextPage && (
             <p role="status" className="sr-only">
               {PRODUCTS_COPY.loadingMoreStatus}
@@ -93,7 +100,7 @@ export function ProductSection({ onAdd }: ProductSectionProps) {
               <Button
                 variant="secondary"
                 // disabled にするとフォーカスが外れるので、aria-disabled と、押し直しの無視で止める
-                aria-disabled={query.isFetchingNextPage}
+                aria-disabled={query.isFetchingNextPage || query.isPaused}
                 className={query.isFetchingNextPage ? 'cursor-wait opacity-60' : ''}
                 onClick={handleMore}
               >

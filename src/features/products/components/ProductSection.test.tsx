@@ -150,6 +150,47 @@ describe('ProductSection', () => {
       expect(await findCards()).toHaveLength(5)
       expect(screen.queryByText(PRODUCTS_COPY.offline)).not.toBeInTheDocument()
     })
+
+    it('一覧が出たあと、オフラインで「もっと見る」を押すと、案内を出し、押し直しは無視する', async () => {
+      const user = userEvent.setup()
+      renderWithProviders(<ProductSection />)
+      await findCards()
+      let secondPageRequests = 0
+      server.use(
+        http.get(PRODUCTS_URL, ({ request }) => {
+          if (new URL(request.url).searchParams.get('skip') === '5') secondPageRequests++
+        }),
+      )
+      act(() => {
+        onlineManager.setOnline(false)
+      })
+
+      await user.click(getMoreButton())
+      await user.click(getMoreButton())
+
+      expect(await screen.findByRole('status')).toHaveTextContent(PRODUCTS_COPY.offline)
+      expect(getMoreButton()).toHaveAttribute('aria-disabled', 'true')
+      expect(screen.getAllByRole('article')).toHaveLength(5)
+      expect(secondPageRequests).toBe(0)
+    })
+
+    it('「もっと見る」が止まったあと、つながると、自動で続きを読み込み、案内は消える', async () => {
+      const user = userEvent.setup()
+      renderWithProviders(<ProductSection />)
+      await findCards()
+      act(() => {
+        onlineManager.setOnline(false)
+      })
+      await user.click(getMoreButton())
+      await screen.findByText(PRODUCTS_COPY.offline)
+
+      act(() => {
+        onlineManager.setOnline(true)
+      })
+
+      await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(10))
+      expect(screen.queryByText(PRODUCTS_COPY.offline)).not.toBeInTheDocument()
+    })
   })
 
   describe('最初の取得の失敗', () => {
