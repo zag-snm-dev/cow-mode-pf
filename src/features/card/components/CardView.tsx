@@ -9,6 +9,7 @@ const IMAGE_HEIGHT = 630
 // 文字の位置と大きさは、カード幅に対する割合(% と cqw)で指定する。
 // 画面の幅が変わっても、画像に対して、ずれない。実際の画像に合わせて直す
 // (cqw = カード(.@container)の幅の 1%)
+// 文字の大きさには、10px の下限を付ける(カードが小さくても、読めるように)
 const LAYOUT = {
   // 表:下部の余白に、名前
   name: 'absolute bottom-[19%] left-[12%] block w-[86%] truncate text-[length:max(10px,5.5cqw)] font-bold text-ink',
