@@ -35,4 +35,9 @@ export const CART_COPY = {
   increaseLabel: (name: string) => `${name}の数量を増やす`,
   quantitySpoken: (name: string, quantity: number) => `${name}の数量:${quantity}個`,
   removeLabel: (name: string) => `${name}をカートから削除`,
+
+  // 決済(処理中・グループ名)
+  checkoutProcessing: '決済中…',
+  checkoutProcessingStatus: '決済中です。しばらくお待ちください',
+  contentsLegend: 'カートの内容',
 } as const
