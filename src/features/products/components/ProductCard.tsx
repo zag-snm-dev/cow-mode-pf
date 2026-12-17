@@ -29,8 +29,10 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
           {product.title}
         </h3>
         <p className="mt-auto text-lg font-bold text-gold">{formatYen(usdToYen(product.price))}</p>
+        {/* カード幅が狭い(スマホの2列)と文言が2行に折れるため、左右の余白を詰めて1行に固定する。
+            共通の px-6 と競合するので ! で上書き。320px 幅でも収まるよう sm 未満は文字を小さく */}
         <Button
-          className="w-full"
+          className="w-full px-2! text-sm whitespace-nowrap sm:text-base"
           disabled={onAdd === undefined}
           aria-label={PRODUCTS_COPY.addToCartLabel(product.title)}
           onClick={() => onAdd?.(product)}
