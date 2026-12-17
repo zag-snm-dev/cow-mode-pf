@@ -39,7 +39,7 @@ export function CartSummary({
     >
       <h2 id={headingId}>{CART_COPY.summaryHeading}</h2>
 
-      <dl className="space-y-2">
+      <dl className="space-y-2 px-2">
         <div className="flex items-baseline justify-between gap-4">
           <dt>{CART_COPY.totalQuantityLabel}</dt>
           <dd>{CART_COPY.quantityText(totalQuantity)}</dd>
@@ -57,9 +57,9 @@ export function CartSummary({
         </div>
       </dl>
 
-      <div className="space-y-2">
-        <p className="font-bold">{CART_COPY.cardLabel}</p>
-        {cardPreview}
+      <div className="flex items-center justify-between gap-4 pl-2">
+        <p>{CART_COPY.cardLabel}</p>
+        <div className="shrink-0">{cardPreview}</div>
       </div>
 
       {checkoutError !== null && (
@@ -73,13 +73,16 @@ export function CartSummary({
         {isCheckingOut ? CART_COPY.checkoutProcessingStatus : ''}
       </p>
 
-      <Button
-        className="w-full"
-        disabled={onCheckout === undefined || isCheckingOut}
-        onClick={onCheckout}
-      >
-        {isCheckingOut ? CART_COPY.checkoutProcessing : CART_COPY.checkout}
-      </Button>
+      {/* 幅は広い画面でも max-w-xs まで(それ以上は横に伸ばさず、中央に置く) */}
+      <div className="flex justify-center">
+        <Button
+          className="w-full max-w-xs"
+          disabled={onCheckout === undefined || isCheckingOut}
+          onClick={onCheckout}
+        >
+          {isCheckingOut ? CART_COPY.checkoutProcessing : CART_COPY.checkout}
+        </Button>
+      </div>
     </section>
   )
 }
