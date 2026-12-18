@@ -26,11 +26,11 @@ function renderRow(props: Partial<Parameters<typeof CartItemRow>[0]> = {}) {
 }
 
 describe('CartItemRow', () => {
-  it('商品名を、見出し(h2)で、最大3行で表示する', () => {
+  it('商品名を、見出し(h2)で、2行分の高さをとって、最大3行で表示する', () => {
     renderRow()
 
     const heading = screen.getByRole('heading', { level: 2, name: ITEM.name })
-    expect(heading).toHaveClass('line-clamp-3')
+    expect(heading).toHaveClass('line-clamp-3', 'min-h-12')
   })
 
   it('単価・数量・小計を、円で表示する', () => {

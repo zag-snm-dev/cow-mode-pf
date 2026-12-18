@@ -10,7 +10,14 @@ export function Hero() {
         <p className="text-lg md:text-xl">{TOP_COPY.catchCopy}</p>
       </div>
       {/* 文字を先に置き(読み上げの順)、見た目だけ、狭いときは牛を上にする */}
-      <CowImage pose="front" eager className="order-first mx-auto w-56 lg:order-last lg:w-80" />
+      {/* ラッパーを牛と同じ幅にし、光が横いっぱいに伸びないようにする */}
+      <div className="relative isolate order-first mx-auto w-56 lg:order-last lg:w-80">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/40 blur-3xl"
+        />
+        <CowImage pose="front" eager className="w-full" />
+      </div>
     </section>
   )
 }

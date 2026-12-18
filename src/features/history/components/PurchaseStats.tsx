@@ -13,7 +13,8 @@ export function PurchaseStats({ totalYen, orderCount }: PurchaseStatsProps) {
       aria-label={MYPAGE_COPY.statsLabel}
       className="space-y-3 rounded-card border border-gold/40 bg-surface p-4"
     >
-      <dl className="grid grid-cols-2 gap-4">
+      {/* スマホは縦並び(桁が増えても、かぶらない)。md 以上は横並び */}
+      <dl className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
           <dt className="text-sm text-ivory/80">{MYPAGE_COPY.totalLabel}</dt>
           <dd className="text-2xl font-bold wrap-break-words text-gold">{formatYen(totalYen)}</dd>
