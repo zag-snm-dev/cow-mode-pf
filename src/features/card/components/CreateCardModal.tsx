@@ -38,12 +38,24 @@ export function CreateCardModal({ open, onClose }: CreateCardModalProps) {
     }
   }, [open])
 
+  // 開いている間は背景(ページ本体)をスクロールできないようにする
+  useEffect(() => {
+    if (!open) return
+
+    const root = document.documentElement
+    const previousOverflow = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => {
+      root.style.overflow = previousOverflow
+    }
+  }, [open])
+
   return (
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-auto max-h-[90dvh] w-[min(92vw,44rem)] overflow-y-auto rounded-card border border-gold bg-surface p-5 text-ivory shadow-glow backdrop:bg-black/70"
+      className="m-auto max-h-[90dvh] w-[min(92vw,44rem)] overflow-y-auto overscroll-contain rounded-card border border-gold bg-surface p-5 text-ivory shadow-glow backdrop:bg-black/70"
     >
       {/* 開くたびに作り直す(入力・エラー・カード番号が、新しくなる) */}
       {open && <CreateCardForm titleId={titleId} nameInputRef={nameInputRef} onClose={onClose} />}

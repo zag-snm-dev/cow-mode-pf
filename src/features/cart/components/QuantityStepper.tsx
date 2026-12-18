@@ -10,8 +10,9 @@ type QuantityStepperProps = {
   disabled?: boolean
 }
 
+// スマホでは 36px 四方、md 以上は 44px 四方
 const buttonClass =
-  'inline-flex size-11 items-center justify-center rounded-button border-2 border-gold text-xl font-bold text-gold transition-colors not-disabled:hover:bg-gold/10 disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-flex size-9 items-center justify-center rounded-button border-2 border-gold text-lg font-bold md:size-11 md:text-xl text-gold transition-colors not-disabled:hover:bg-gold/10 disabled:cursor-not-allowed disabled:opacity-50'
 
 /**
  * 数量の増減(1〜99)。1のとき「−」、99のとき「+」は押せない(0個にしたいときは、削除を使う)。
@@ -35,7 +36,7 @@ export function QuantityStepper({
         <span aria-hidden="true">−</span>
       </button>
 
-      <span aria-live="polite" className="min-w-8 text-center text-lg font-bold">
+      <span aria-live="polite" className="min-w-8 text-center text-base font-bold md:text-lg">
         <span aria-hidden="true">{quantity}</span>
         <span className="sr-only">{CART_COPY.quantitySpoken(name, quantity)}</span>
       </span>

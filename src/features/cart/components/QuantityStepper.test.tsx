@@ -95,10 +95,10 @@ describe('QuantityStepper', () => {
     expect(screen.queryByText(CART_COPY.quantitySpoken(NAME, 3))).not.toBeInTheDocument()
   })
 
-  it('ボタンは、44px 四方', () => {
+  it('ボタンは、スマホで 36px 四方、md 以上で 44px 四方', () => {
     render(<QuantityStepper name={NAME} quantity={3} onChange={vi.fn()} />)
 
-    expect(getDecrease()).toHaveClass('size-11')
-    expect(getIncrease()).toHaveClass('size-11')
+    expect(getDecrease()).toHaveClass('size-9', 'md:size-11')
+    expect(getIncrease()).toHaveClass('size-9', 'md:size-11')
   })
 })
