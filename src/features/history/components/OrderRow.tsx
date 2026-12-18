@@ -13,7 +13,7 @@ type OrderRowProps = {
 
 /**
  * 決済履歴の1件。見出し(h3)の中のボタンで、開閉する(aria-expanded)。
- * 開くと、決済した時点の商品(画像・名前・単価 × 数量・小計)を見られる。
+ * 開くと、決済した時点の商品(画像・名前・単価 × 数量・小計)を見られる(単価 × 数量・小計は下に固定)。
  * 中身は、閉じているときも、hidden で置いておく(aria-controls が、いつも本物の要素を指す)
  */
 export function OrderRow({ order, timeZone }: OrderRowProps) {
@@ -36,9 +36,12 @@ export function OrderRow({ order, timeZone }: OrderRowProps) {
           >
             ▶
           </span>
-          <span className="font-bold">{formatDateTime(order.paidAt, timeZone)}</span>
-          <span className="ml-auto text-right font-bold text-gold">
-            {MYPAGE_COPY.orderSummary(order.totalYen, sumQuantity(order.items))}
+          {/* スマホは、日時と合計を縦並び。md 以上は、左に日時・右に合計 */}
+          <span className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-3">
+            <span className="font-bold">{formatDateTime(order.paidAt, timeZone)}</span>
+            <span className="font-bold text-gold md:text-right">
+              {MYPAGE_COPY.orderSummary(order.totalYen, sumQuantity(order.items))}
+            </span>
           </span>
         </button>
       </h3>
@@ -48,10 +51,11 @@ export function OrderRow({ order, timeZone }: OrderRowProps) {
           {order.items.map((item) => (
             <li key={item.productId} className="flex gap-3 py-3">
               <ItemImage src={item.imageUrl} className="size-16 shrink-0" />
-              <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
                 {/* 最大3行。高さは、名前の長さに合わせる */}
                 <p className="line-clamp-3 font-bold wrap-break-words">{item.name}</p>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                {/* 単価 × 数量と小計は、いつも一番下に固定。スマホは縦並び、md 以上は左右に */}
+                <div className="mt-auto flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-4">
                   <p className="text-ivory/90">
                     {MYPAGE_COPY.unitTimes(item.priceYen, item.quantity)}
                   </p>
